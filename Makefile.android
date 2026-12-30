@@ -4,7 +4,7 @@ CC=$(HOST)-clang
 CXX=$(HOST)-clang++
 
 CFLAGS+=-D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -I.
-CXXFLAGS+=-Wall -D_FILE_OFFSET_BITS=64 -I. -Ipopt -fPIC
+CXXFLAGS+=-std=gnu++14 -Wall -D_FILE_OFFSET_BITS=64 -I. -Ipopt -fPIC
 
 LDFLAGS+=-pie -static-libstdc++
 
