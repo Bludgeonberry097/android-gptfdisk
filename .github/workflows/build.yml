@@ -1,4 +1,4 @@
-
+﻿
 name: Build Android GPT fdisk
 
 on:
@@ -28,7 +28,7 @@ jobs:
           echo "$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin" >> "$GITHUB_PATH"
 
       - name: Build sgdisk for ARM64
-        run: make -f Makefile.android HOST=aarch64-linux-android24 sgdisk
+        run: make -f Makefile.android HOST=aarch64-linux-android24 CXXFLAGS="-std=gnu++14 -Wall -D_FILE_OFFSET_BITS=64 -I. -Ipopt -fPIC" sgdisk
 
       - name: Check binary
         run: |
@@ -40,3 +40,4 @@ jobs:
         with:
           name: sgdisk-android-arm64
           path: sgdisk
+
